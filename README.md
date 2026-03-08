@@ -1,44 +1,44 @@
-# InkWash Terminal Theme
+# 水墨终端 InkWash Terminal
 
-A terminal theme inspired by Chinese ink wash painting. Light background, dark text, generous whitespace.
+中国水墨画风格终端主题。白纸黑字，大量留白。
 
 ```
-纸  #d2c9c0  ██████  Background — aged rice paper
-浓墨 #2a2520  ██████  Bold text — full ink
-重墨 #504b44  ██████  Default text — medium ink
-淡墨 #9a9590  ██████  Suggestions — light ink
-清墨 #d0cbc3  ██████  Separators — fading wash
-朱印 #ff006e  ██████  Errors — vermillion seal
+纸  #d2c9c0  ██████  背景 — 旧宣纸
+浓墨 #2a2520  ██████  粗体 — 饱满墨色
+重墨 #504b44  ██████  正文 — 蘸水稀释
+淡墨 #9a9590  ██████  补全建议 — 淡淡一笔
+清墨 #d0cbc3  ██████  分隔线 — 水痕将干
+朱印 #ff006e  ██████  错误 — 落款朱砂
 ```
 
-## Design
+## 设计理念
 
-- **Paper as background, ink as text** — like writing on rice paper
-- **Bold = full ink, regular = diluted ink** — controls the black/white ratio
-- **40px margins, line spacing 7** — scroll painting mounting whitespace
-- **Low saturation ANSI colors** — moss green, indigo, ochre, plum, celadon
-- **One accent: #ff006e** — the vermillion seal stamp on a painting
+- **宣纸为底，墨书为字** — 浅底深字，如同在纸上书写
+- **粗体浓墨，常规重墨** — 用笔墨浓淡控制黑白比例，长时间使用不刺眼
+- **边距 40px，行距 7** — 如同卷轴画的装裱留白
+- **低饱和 ANSI 色** — 苔绿、靛蓝、藤黄、紫檀、青瓷，像国画颜料兑了墨水
+- **唯一强调色 #ff006e** — 画作落款处的一方朱印
 
-## What's included
+## 包含文件
 
-| File | Description |
-|------|-------------|
-| `konsole/InkWash.colorscheme` | Konsole color scheme (aged paper) |
-| `konsole/InkWash.profile` | Konsole profile (font, spacing, margins) |
-| `konsole/Minimal.colorscheme` | Alternate bright paper variant |
-| `konsole/Minimal.profile` | Alternate bright paper profile |
-| `zsh/.p10k.zsh` | Powerlevel10k prompt config |
-| `zsh/syntax-theme.zsh` | ZSH syntax highlighting + autosuggestion colors |
-| `claude-code/statusline.sh` | Claude Code bottom status bar |
+| 文件 | 说明 |
+|------|------|
+| `konsole/InkWash.colorscheme` | Konsole 配色方案 (旧宣纸) |
+| `konsole/InkWash.profile` | Konsole 配置 (字体/行距/边距) |
+| `konsole/Minimal.colorscheme` | 亮纸变体 |
+| `konsole/Minimal.profile` | 亮纸变体配置 |
+| `zsh/.p10k.zsh` | Powerlevel10k 提示符配置 |
+| `zsh/syntax-theme.zsh` | ZSH 语法高亮 + 自动补全配色 |
+| `claude-code/statusline.sh` | Claude Code 底部状态栏 |
 
-## Requirements
+## 依赖
 
-- Konsole (KDE terminal)
+- Konsole (KDE 终端)
 - ZSH + Oh My Zsh + Powerlevel10k
 - JetBrainsMono Nerd Font
-- `jq` (for Claude Code statusline)
+- `jq` (Claude Code 状态栏需要)
 
-## Install
+## 安装
 
 ```bash
 git clone https://github.com/dkjsiogu/inkwash-terminal.git
@@ -47,11 +47,11 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Then restart your terminal. In Konsole, select the **InkWash** profile.
+重启终端，在 Konsole 中选择 **InkWash** 配置即可。
 
-## Claude Code statusline
+## Claude Code 状态栏
 
-Add to `~/.claude/settings.json`:
+在 `~/.claude/settings.json` 中添加：
 
 ```json
 {
@@ -63,6 +63,6 @@ Add to `~/.claude/settings.json`:
 }
 ```
 
-## License
+## 许可
 
 MIT
