@@ -1,35 +1,43 @@
-# 水墨终端 InkWash Terminal
+# Terminal Themes
 
-中国水墨画风格终端主题。白纸黑字，大量留白。
+两套终端主题，同一套工具链 (Konsole + ZSH + p10k + Claude Code)。
+
+## 水墨 InkWash
+
+白纸黑字，大量留白。中国水墨画风格。
 
 ```
-纸  #d2c9c0  ██████  背景 — 旧宣纸
-浓墨 #2a2520  ██████  粗体 — 饱满墨色
-重墨 #504b44  ██████  正文 — 蘸水稀释
-淡墨 #9a9590  ██████  补全建议 — 淡淡一笔
-清墨 #d0cbc3  ██████  分隔线 — 水痕将干
-朱印 #ff006e  ██████  错误 — 落款朱砂
+纸  #d2c9c0  ██████  旧宣纸
+浓墨 #2a2520  ██████  饱满墨色
+重墨 #504b44  ██████  蘸水稀释
+淡墨 #9a9590  ██████  淡淡一笔
+朱印 #ff006e  ██████  落款朱砂
 ```
 
-## 设计理念
+- 浅底深字，粗体浓墨常规重墨
+- 边距 40px 行距 7，卷轴装裱留白
+- 低饱和 ANSI 色: 苔绿、靛蓝、藤黄、青瓷
+- 文件在 `konsole/` `zsh/` `claude-code/`
 
-- **宣纸为底，墨书为字** — 浅底深字，如同在纸上书写
-- **粗体浓墨，常规重墨** — 用笔墨浓淡控制黑白比例，长时间使用不刺眼
-- **边距 40px，行距 7** — 如同卷轴画的装裱留白
-- **低饱和 ANSI 色** — 苔绿、靛蓝、藤黄、紫檀、青瓷，像国画颜料兑了墨水
-- **唯一强调色 #ff006e** — 画作落款处的一方朱印
+## 棱镜 Prism
 
-## 包含文件
+纯黑底满饱和色，极致对比极致色差。白光穿过棱镜。
 
-| 文件 | 说明 |
-|------|------|
-| `konsole/InkWash.colorscheme` | Konsole 配色方案 (旧宣纸) |
-| `konsole/InkWash.profile` | Konsole 配置 (字体/行距/边距) |
-| `konsole/Minimal.colorscheme` | 亮纸变体 |
-| `konsole/Minimal.profile` | 亮纸变体配置 |
-| `zsh/.p10k.zsh` | Powerlevel10k 提示符配置 |
-| `zsh/syntax-theme.zsh` | ZSH 语法高亮 + 自动补全配色 |
-| `claude-code/statusline.sh` | Claude Code 底部状态栏 |
+```
+黑  #050508  ██████  纯黑深空
+白  #f0f0f0  ██████  纯白光
+红  #ff0044  ██████  错误/冲突
+绿  #00ff77  ██████  Git/成功
+黄  #ffd000  ██████  字符串/费用
+蓝  #0077ff  ██████  重定向/链接
+紫  #dd00ff  ██████  关键字/通配
+青  #00ddff  ██████  目录/路径
+```
+
+- 纯黑底 + 满饱和 6 色, 色相间隔最大化
+- 每种颜色在色轮上均匀分布, 互不相近
+- Git: 绿=clean 黄=modified 紫=untracked 红=conflict
+- 文件在 `prism/`
 
 ## 依赖
 
@@ -44,10 +52,26 @@
 git clone https://github.com/dkjsiogu/inkwash-terminal.git
 cd inkwash-terminal
 chmod +x install.sh
-./install.sh
+./install.sh        # 安装水墨主题
 ```
 
-重启终端，在 Konsole 中选择 **InkWash** 配置即可。
+Prism 主题手动安装:
+
+```bash
+# Konsole
+cp prism/Prism.colorscheme prism/Prism.profile ~/.local/share/konsole/
+
+# p10k
+cp prism/.p10k.zsh ~/.p10k.zsh
+
+# Claude Code statusline
+cp prism/statusline.sh ~/.claude/statusline.sh
+
+# 语法高亮 — 追加到 .zshrc 末尾
+cat prism/syntax-theme.zsh >> ~/.zshrc
+```
+
+重启终端，在 Konsole 中选择对应 Profile 即可。
 
 ## Claude Code 状态栏
 
